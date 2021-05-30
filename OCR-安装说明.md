@@ -28,6 +28,14 @@
 
 https://tesseract-ocr.github.io/tessdoc/Data-Files
 
+### TL;DR; for macOS
+
+使用 [Homebrew](https://brew.sh) 安装。
+
+```
+brew install tesseract tesseract-lang
+```
+
 ### 测试
 
 #### 版本
