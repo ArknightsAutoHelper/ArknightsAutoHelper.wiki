@@ -15,10 +15,10 @@
 
 参考 https://github.com/UB-Mannheim/tesseract/wiki
 
-- tesseract-ocr-w32-setup-v5.0.0-alpha.20200328.exe (x86),
-    - https://digi.bib.uni-mannheim.de/tesseract/tesseract-ocr-w32-setup-v5.0.0-alpha.20200328.exe
-- tesseract-ocr-w64-setup-v5.0.0-alpha.20200328.exe (amd64),
-    - https://digi.bib.uni-mannheim.de/tesseract/tesseract-ocr-w64-setup-v5.0.0-alpha.20200328.exe
+- tesseract-ocr-w32-setup-v5.0.0.20211201.exe (x86),
+    - https://digi.bib.uni-mannheim.de/tesseract/tesseract-ocr-w32-setup-v5.0.0.20211201.exe
+- tesseract-ocr-w64-setup-v5.0.0.20211201.exe (amd64),
+    - hhttps://digi.bib.uni-mannheim.de/tesseract/tesseract-ocr-w64-setup-v5.0.0.20211201.exe
     
 安装需要勾选中文语言支持，安装完毕后请将安装路径加入 PATH 环境变量。
 
