@@ -1,3 +1,5 @@
+本文简单介绍 ArknightsAutoHelper 的架构。
+
 ## 入口点
 ArknightsAutoHelper 当前有 CLI、老 GUI 后端、新 GUI 后端（开发中）三个入口点，分别在以下文件中定义：
 
@@ -64,6 +66,8 @@ class StageNavigator(AddonBase):
         self.addon(CombatAddon).configure_refill(task)
         self.navigate_and_combat(task.stage, task.count)
 ```
+
+*TODO*
 
 ### 调试 Addon
 
