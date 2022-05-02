@@ -20,13 +20,16 @@ sleep(3)
 例：
 
 ```python
-if match := self.wait_for_roi('button1'):
+if match := self.match_roi('button1'):
     self.tap_rect(match.bbox, post_delay=2)
-if match := self.wait_for_any_roi(['button2', 'button3']):
-    if match.roi_name == 'button2':
+
+matched, matches = self.wait_for_any_roi(['button2', 'button3'])
+if matched:
+    if matches['button2']:
         ...
-    if match.roi_name == 'button3':
+    if matches['button3']:
         ...
+
 if self.wait_for_roi('button_3'):
     self.tap_rect(match.bbox)
 ```
@@ -50,7 +53,7 @@ if self.wait_for_roi('button_3'):
 ArknightsAutoHelper 中广泛使用了 CSS 中的 vw/vh 概念定义屏幕坐标。基于明日方舟在 16:9 以上宽高比下的 UI 布局特性，主要使用了以下三类对齐方式：
 
 * 返回按钮（左对齐）：`(3.194*vh, 2.222*vh, 20.972*vh, 7.917*vh)`
-* 体力数值（右对齐）：`(100*vw - 22.917*vh, 2.917*vh, 100*vw, 8.194*vh)`
+* 体力数值（右对齐）：`(100*vw-22.917*vh, 2.917*vh, 100*vw, 8.194*vh)`
 * 领取任务按钮（居中）：`(50*vw+49.630*vh, 16.019*vh, 50*vw+83.704*vh, 23.565*vh)`
 
 
