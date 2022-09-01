@@ -52,7 +52,7 @@ Rect.from_xywh(114, 514, 1919, 810).ltrb  #=> (114, 514, 2033, 1324)
 AddonBase 类提供的 API 可以通过 addon 的 `self` 访问。
 
 属性：
-* `self.device` 当前设备连接
+* `self.control` 当前连接的控制器（设备）
 * `self.helper` 当前实例所属的 BaseAutomator 对象
 * `self.viewport` 如 `(1920, 1080)`
 * `self.vw`, `self.vh`
@@ -137,18 +137,19 @@ ROI 匹配 API。
 
 大部分函数比较简短，请自行阅读代码理解。
 
-## `BaseAutomator#device`
+## `BaseAutomator#control`
 
-设备操作 API：
+设备控制 API：
 
-* `device.screenshot(cached=True)` 截图，`cached=False` 时强制更新截图
-* `device.input` 输入控制
-  * `device.input.tap(x, y, hold_time=0.07)` 点击特定坐标，没有随机偏移
+* `control.screenshot(cached=True)` 截图，`cached=False` 时强制更新截图
+* `control.input` 输入控制
+  * `control.input.touch_tap(x, y, hold_time=0)` 点击特定坐标，没有随机偏移
     * `hold_time` 按下到松开的时长
-  * `device.input.swipe(x0, y0, x1, y1, move_duraion=1, hold_before_release=0, interpolation='linear')` 滑动
+  * `control.input.touch_swipe(x0, y0, x1, y1, move_duraion=1, hold_before_release=0, interpolation='linear')` 滑动
     * `x0`、`y0` 滑动起始坐标
     * `x1`、`y1` 滑动结束坐标
     * `move_duraion` 移动时长
     * `hold_before_release` 移动到结束坐标后保持按下的时长（消除惯性滚动）
     * `interpolation` 滑动动画插值，`linear` 或 `spline`
-  * `device.input.text(text)` 输入文本
+  * `control.input.touch_event(self, action: EventAction, x: int, y: int, pointer_id = 0)` 多点触摸事件（按下、移动、松开）
+  * `control.input.text(text)` 输入文本
